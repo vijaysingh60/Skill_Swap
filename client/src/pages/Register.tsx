@@ -6,6 +6,7 @@ import { Alert } from '../components/ui/Alert';
 import { Button } from '../components/ui/Button';
 import { PasswordField, TextField } from '../components/ui/Field';
 import { useToast } from '../components/ui/Toast';
+import { homeFor } from '../components/layout/nav';
 import { useAuth } from '../context/AuthContext';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { focusFirstInvalid } from '../lib/dom';
@@ -22,7 +23,7 @@ export default function Register() {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  if (user) return <Navigate to="/dashboard" replace />;
+  if (user) return <Navigate to={homeFor(user)} replace />;
 
   const set = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [field]: e.target.value });
 

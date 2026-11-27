@@ -5,6 +5,7 @@ import { ApiError } from '../api/client';
 import { Alert } from '../components/ui/Alert';
 import { Button } from '../components/ui/Button';
 import { PasswordField, TextField } from '../components/ui/Field';
+import { homeFor } from '../components/layout/nav';
 import { useAuth } from '../context/AuthContext';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { focusFirstInvalid } from '../lib/dom';
@@ -26,7 +27,7 @@ export default function Login() {
   // logged out, the /login entry still carries state.from = "/requests", and
   // student B signing in right after on the same device would be dropped
   // onto A's old page instead of their own dashboard.
-  if (user) return <Navigate to="/dashboard" replace />;
+  if (user) return <Navigate to={homeFor(user)} replace />;
 
   const set = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [field]: e.target.value });
 

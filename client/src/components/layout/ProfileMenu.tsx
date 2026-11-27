@@ -72,14 +72,16 @@ export function ProfileMenu() {
               </Link>
             ))}
           </div>
-          {user.instructor.status !== 'verified' && (
+          {user.role !== 'admin' && user.instructor.status !== 'verified' && (
             <Link to="/instructor" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">
               <BadgeCheck size={16} aria-hidden /> {user.instructor.status === 'none' ? 'Become an instructor' : 'Instructor application'}
             </Link>
           )}
-          <Link to="/profile" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">
-            <UserRound size={16} aria-hidden /> My profile
-          </Link>
+          {user.role !== 'admin' && (
+            <Link to="/profile" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">
+              <UserRound size={16} aria-hidden /> My profile
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => {

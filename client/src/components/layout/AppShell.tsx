@@ -7,7 +7,7 @@ import { ModeSwitch } from '../ModeSwitch';
 import { Avatar } from '../ui/Avatar';
 import { Input } from '../ui/Field';
 import { Logo } from './Logo';
-import { isActive, mobileNavFor, navFor, titleFor } from './nav';
+import { homeFor, isActive, mobileNavFor, navFor, titleFor } from './nav';
 import { ProfileMenu } from './ProfileMenu';
 
 function Sidebar() {
@@ -16,7 +16,7 @@ function Sidebar() {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
       <div className="flex h-16 items-center px-6">
-        <Logo to="/dashboard" />
+        <Logo to={user ? homeFor(user) : '/dashboard'} />
       </div>
       <nav aria-label="Main" className="flex-1 space-y-0.5 px-3 py-2">
         {(user ? navFor(user) : []).map((item) => {
@@ -37,7 +37,7 @@ function Sidebar() {
         })}
       </nav>
       {user && (
-        <Link to="/profile" className="m-3 flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:bg-slate-50">
+        <Link to={user.role === 'admin' ? '/admin' : '/profile'} className="m-3 flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:bg-slate-50">
           <Avatar name={user.name} />
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium text-slate-900">{user.name}</span>
@@ -72,6 +72,7 @@ function BottomNav() {
 }
 
 function TopBar({ title, showSearch }: { title: string; showSearch: boolean }) {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
@@ -84,7 +85,7 @@ function TopBar({ title, showSearch }: { title: string; showSearch: boolean }) {
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur lg:px-8">
-      <Logo to="/dashboard" compact className="lg:hidden" />
+      <Logo to={user ? homeFor(user) : '/dashboard'} compact className="lg:hidden" />
       <p className="text-sm font-semibold text-slate-900">{title}</p>
       <div className="flex-1" />
       <ModeSwitch className="hidden md:inline-flex" />
@@ -101,6 +102,7 @@ function TopBar({ title, showSearch }: { title: string; showSearch: boolean }) {
 
 /** Sidebar + top bar on desktop, top bar + bottom tab bar on mobile. */
 export default function AppShell() {
+  const { user } = useAuth();
   const { pathname, hash } = useLocation();
 
   // Start each page at the top, unless the link points at a section (e.g. #request).
@@ -115,7 +117,7 @@ export default function AppShell() {
       </a>
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar title={titleFor(pathname)} showSearch={!pathname.startsWith('/discover')} />
+        <TopBar title={titleFor(pathname)} showSearch={user?.role !== 'admin' && !pathname.startsWith('/discover')} />
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">
           <Outlet />
         </main>

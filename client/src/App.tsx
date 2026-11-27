@@ -4,6 +4,7 @@ import AuthLayout from './components/layout/AuthLayout';
 import PublicLayout from './components/layout/PublicLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import RequireAdmin from './components/RequireAdmin';
+import RequireStudent from './components/RequireStudent';
 import Admin from './pages/Admin';
 import ClassRoom from './pages/ClassRoom';
 import Classes from './pages/Classes';
@@ -33,20 +34,24 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        {/* Live video rooms use the whole screen, so they sit outside the app shell. */}
-        <Route path="/classes/:id/room" element={<ClassRoom />} />
+        <Route element={<RequireStudent />}>
+          {/* Live video rooms use the whole screen, so they sit outside the app shell. */}
+          <Route path="/classes/:id/room" element={<ClassRoom />} />
+        </Route>
         <Route element={<AppShell />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/discover" element={<Discover />} />
-          <Route path="/students/:id" element={<StudentProfile />} />
-          <Route path="/skills" element={<MySkills />} />
-          <Route path="/classes" element={<Classes />} />
-          <Route path="/teaching" element={<Teaching />} />
-          <Route path="/instructor" element={<InstructorApply />} />
+          <Route element={<RequireStudent />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/discover" element={<Discover />} />
+            <Route path="/students/:id" element={<StudentProfile />} />
+            <Route path="/skills" element={<MySkills />} />
+            <Route path="/classes" element={<Classes />} />
+            <Route path="/teaching" element={<Teaching />} />
+            <Route path="/instructor" element={<InstructorApply />} />
+            <Route path="/profile" element={<MyProfile />} />
+          </Route>
           <Route element={<RequireAdmin />}>
             <Route path="/admin" element={<Admin />} />
           </Route>
-          <Route path="/profile" element={<MyProfile />} />
         </Route>
       </Route>
     </Routes>

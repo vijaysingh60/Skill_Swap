@@ -14,17 +14,23 @@ export interface NavItem {
 }
 
 const always = () => true;
+const isAdmin = (user: CurrentUser) => user.role === 'admin';
+const isStudent = (user: CurrentUser) => !isAdmin(user);
 const instructorMode = (user: CurrentUser) => user.mode === 'instructor';
 
-// Every entry here has a real page behind it, and what shows depends on who is looking.
+/** Where "home" is for this user: admins manage the platform from /admin, everyone else from /dashboard. */
+export const homeFor = (user: CurrentUser) => (isAdmin(user) ? '/admin' : '/dashboard');
+
+// Every entry here has a real page behind it, and what shows depends on who is looking. Admin
+// accounts don't use the student/instructor side of the app at all, so they only see Admin.
 export const navItems: NavItem[] = [
-  { to: '/dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard, visible: always, mobile: always },
-  { to: '/teaching', label: 'Teaching', short: 'Teaching', icon: Presentation, visible: instructorMode, mobile: instructorMode },
-  { to: '/discover', label: 'Discover', short: 'Discover', icon: Compass, visible: always, mobile: (u) => !instructorMode(u) },
-  { to: '/classes', label: 'Classes', short: 'Classes', icon: Video, visible: always, mobile: always },
-  { to: '/skills', label: 'My Skills', short: 'Skills', icon: Sparkles, visible: always, mobile: () => false },
-  { to: '/profile', label: 'My Profile', short: 'Profile', icon: UserRound, visible: always, mobile: always },
-  { to: '/admin', label: 'Admin', short: 'Admin', icon: ShieldCheck, visible: (u) => u.role === 'admin', mobile: () => false },
+  { to: '/dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard, visible: isStudent, mobile: always },
+  { to: '/teaching', label: 'Teaching', short: 'Teaching', icon: Presentation, visible: (u) => isStudent(u) && instructorMode(u), mobile: instructorMode },
+  { to: '/discover', label: 'Discover', short: 'Discover', icon: Compass, visible: isStudent, mobile: (u) => !instructorMode(u) },
+  { to: '/classes', label: 'Classes', short: 'Classes', icon: Video, visible: isStudent, mobile: always },
+  { to: '/skills', label: 'My Skills', short: 'Skills', icon: Sparkles, visible: isStudent, mobile: () => false },
+  { to: '/profile', label: 'My Profile', short: 'Profile', icon: UserRound, visible: isStudent, mobile: always },
+  { to: '/admin', label: 'Admin', short: 'Admin', icon: ShieldCheck, visible: isAdmin, mobile: () => false },
 ];
 
 export const navFor = (user: CurrentUser) => navItems.filter((item) => item.visible(user));

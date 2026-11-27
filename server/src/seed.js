@@ -14,7 +14,7 @@ const PASSWORD = 'password123';
 const UNIVERSITY = 'University of Hyderabad';
 const EMAIL_DOMAIN = 'uohyd.ac.in';
 const ADMISSION_YEAR = '25';
-const DEMO_EMAIL = `${ADMISSION_YEAR}cs01@${EMAIL_DOMAIN}`;
+const DEMO_EMAIL = `25mcmc09@${EMAIL_DOMAIN}`;
 
 const [B, I, A] = ['beginner', 'intermediate', 'advanced'];
 const skill = (name, level) => ({ name, level });
@@ -22,7 +22,7 @@ const skill = (name, level) => ({ name, level });
 // Keyed by first name (unique below); email is a roll number like "25cs01@uohyd.ac.in" (see emailOf below).
 const students = [
   {
-    name: 'Aarav Sharma', department: 'Computer Science',
+    name: 'Vijay Singh', department: 'Computer Science', email: `25mcmc09@${EMAIL_DOMAIN}`,
     bio: 'MTech CS, 1st year, from Lucknow. I build web apps and love problem solving. Trying to learn Telugu and pick up the guitar before my first Hyderabad monsoon.',
     offered: [skill('Python', A), skill('Data Structures', A), skill('React', I)],
     wanted: [skill('Telugu', B), skill('Guitar', B), skill('UI Design', B), skill('Public Speaking', B)],
@@ -94,7 +94,7 @@ const students = [
     wanted: [skill('React', B), skill('Video Editing', B)],
   },
   {
-    name: 'Lakshmi Prasanna', department: 'Telugu',
+    name: 'Rikheet Kumar', department: 'Telugu', email: `25mcmc24@${EMAIL_DOMAIN}`,
     bio: 'MA Telugu from Guntur. Kuchipudi dancer, and I write Telugu short stories. Teach me some coding, please!',
     offered: [skill('Telugu', A), skill('Kuchipudi', I), skill('Creative Writing', I)],
     wanted: [skill('Python', B), skill('Photography', B)],
@@ -230,7 +230,7 @@ const students = [
 // Instructor verification states, keyed by first name. Everyone else is a plain student.
 const reviewed = (days) => new Date(Date.now() - days * 86_400_000);
 const instructors = {
-  Aarav: { status: 'verified', headline: 'Python and data structures tutor', experience: 'Teaching assistant for two programming courses; I have tutored 30+ juniors in Python and algorithms.' },
+  Vijay: { status: 'verified', headline: 'Python and data structures tutor', experience: 'Teaching assistant for two programming courses; I have tutored 30+ juniors in Python and algorithms.' },
   Zoya: { status: 'verified', headline: 'Public speaking and creative writing coach', experience: 'Slam poetry performer and debate captain. I run a weekly speaking circle on campus.' },
   Rhea: { status: 'verified', headline: 'UI designer and Figma mentor', experience: 'Freelance UI designer for three startups. I teach Figma and visual design fundamentals.' },
   Kavya: { status: 'verified', headline: 'Madhubani painting artist', experience: 'Fourth-generation Madhubani artist with exhibitions in Patna and Delhi.' },
@@ -250,13 +250,13 @@ const at = (days, hour) => {
   return d;
 };
 const classes = [
-  ['Zoya', 'Public speaking for beginners', 'Public Speaking', 'Conquer stage fright with simple breathing, structure and delivery drills. Bring a 1-minute topic to practise.', 10, 60, 20, ['Aarav', 'Sneha', 'Mohammed', 'Vikram']], // opens right away
-  ['Rhea', 'UI design basics with Figma', 'UI Design', 'Frames, auto layout and a simple design system. We will build a login screen together.', at(1, 18), 90, 15, ['Aarav', 'Arjun', 'Harini'], 'scheduled', 299], // paid: ₹299
-  ['Aarav', 'Python from zero: variables to loops', 'Python', 'No experience needed. We cover variables, conditions and loops with small exercises.', at(2, 17), 60, 25, ['Joseph', 'Lakshmi', 'Sai', 'Ananya']],
-  ['Kavya', 'Intro to Madhubani painting', 'Madhubani Painting', 'Learn the line work and motifs of Madhubani art. Paper and black ink are enough to start.', at(3, 16), 90, 3, ['Aarav', 'Divya', 'Priyanka']], // full
+  ['Zoya', 'Public speaking for beginners', 'Public Speaking', 'Conquer stage fright with simple breathing, structure and delivery drills. Bring a 1-minute topic to practise.', 10, 60, 20, ['Vijay', 'Sneha', 'Mohammed', 'Vikram']], // opens right away
+  ['Rhea', 'UI design basics with Figma', 'UI Design', 'Frames, auto layout and a simple design system. We will build a login screen together.', at(1, 18), 90, 15, ['Vijay', 'Arjun', 'Harini'], 'scheduled', 299], // paid: ₹299
+  ['Vijay', 'Python from zero: variables to loops', 'Python', 'No experience needed. We cover variables, conditions and loops with small exercises.', at(2, 17), 60, 25, ['Joseph', 'Rikheet', 'Sai', 'Ananya']],
+  ['Kavya', 'Intro to Madhubani painting', 'Madhubani Painting', 'Learn the line work and motifs of Madhubani art. Paper and black ink are enough to start.', at(3, 16), 90, 3, ['Vijay', 'Divya', 'Priyanka']], // full
   ['Imran', 'Video editing in an hour', 'Video Editing', 'Cut, pace and export a short video. Any editor works; we will use free software.', at(4, 19), 60, 30, ['Zoya', 'Priyanka'], 'scheduled', 199], // paid: ₹199
-  ['Aarav', 'Data structures crash course', 'Data Structures', 'Arrays, stacks, queues and the thinking behind them, with interview-style problems.', at(5, 18), 90, 20, []],
-  ['Zoya', 'Slam poetry workshop', 'Creative Writing', 'Write and perform a short piece. Great for finding your voice.', at(-1, 17), 60, 15, ['Aarav', 'Ananya']], // already ended
+  ['Vijay', 'Data structures crash course', 'Data Structures', 'Arrays, stacks, queues and the thinking behind them, with interview-style problems.', at(5, 18), 90, 20, []],
+  ['Zoya', 'Slam poetry workshop', 'Creative Writing', 'Write and perform a short piece. Great for finding your voice.', at(-1, 17), 60, 15, ['Vijay', 'Ananya']], // already ended
   ['Imran', 'Podcasting basics', 'Podcasting', 'Mic setup, recording and editing for a first episode.', at(6, 17), 60, 20, ['Zoya'], 'cancelled'],
 ];
 
@@ -306,7 +306,12 @@ function rollNumberOf(student) {
   rollNumbers.set(student.name, roll);
   return roll;
 }
-const emailOf = (student) => `${rollNumberOf(student)}@${EMAIL_DOMAIN}`;
+// Always reserves this student's department serial first (so everyone after them keeps their
+// usual number), even when `email` is set explicitly above to override the generated roll number.
+function emailOf(student) {
+  const roll = rollNumberOf(student);
+  return student.email ?? `${roll}@${EMAIL_DOMAIN}`;
+}
 
 function checkSampleData() {
   const byFirstName = new Map();
@@ -387,6 +392,6 @@ const seededPayments = insertedSessions.flatMap((s) => (s.price > 0 ? s.attendee
 if (seededPayments.length > 0) await Payment.insertMany(seededPayments);
 
 console.log(`Seeded ${users.length - 1} students, 1 admin, and ${sessionDocs.length} classes into ${mongoose.connection.name}.`);
-console.log(`Log in as ${DEMO_EMAIL} (a verified instructor), admin@${EMAIL_DOMAIN} (admin), or any student, e.g. ${emailOf(byFirstName.Lakshmi)}. Password: "${PASSWORD}".`);
+console.log(`Log in as ${DEMO_EMAIL} (a verified instructor), admin@${EMAIL_DOMAIN} (admin), or any student, e.g. ${emailOf(byFirstName.Rikheet)}. Password: "${PASSWORD}".`);
 console.log("Class times are relative to now, so re-run the seed to refresh them.");
 await mongoose.disconnect();
